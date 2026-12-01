@@ -9,6 +9,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -28,7 +31,12 @@ import java.util.UUID;
  * PENDING   -> CONFIRMED | REJECTED | CANCELLED
  * CONFIRMED -> CANCELLED
  * </pre>
+ *
+ * Lombok generates only the getters and the constructor required by JPA. There are no setters,
+ * and no generated toString/equals/hashCode, because they would touch the lazy {@code items}.
  */
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(name = "orders")
 public class Order {
@@ -49,6 +57,7 @@ public class Order {
     @Column(nullable = false, length = 3)
     private String currency;
 
+    @Getter(AccessLevel.NONE)
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> items = new ArrayList<>();
 
@@ -60,10 +69,6 @@ public class Order {
 
     @Version
     private Long version;
-
-    protected Order() {
-        // required by JPA
-    }
 
     public static Order place(String customerId, String currency, List<OrderLine> lines) {
         if (customerId == null || customerId.isBlank()) {
@@ -120,39 +125,7 @@ public class Order {
         this.updatedAt = Instant.now();
     }
 
-    public UUID getId() {
-        return id;
-    }
-
-    public String getCustomerId() {
-        return customerId;
-    }
-
-    public OrderStatus getStatus() {
-        return status;
-    }
-
-    public BigDecimal getTotalAmount() {
-        return totalAmount;
-    }
-
-    public String getCurrency() {
-        return currency;
-    }
-
     public List<OrderItem> getItems() {
         return Collections.unmodifiableList(items);
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    public Instant getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public Long getVersion() {
-        return version;
     }
 }

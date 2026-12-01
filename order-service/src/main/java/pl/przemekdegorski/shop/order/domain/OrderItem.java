@@ -7,10 +7,15 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.util.UUID;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED) // required by JPA
 @Entity
 @Table(name = "order_items")
 public class OrderItem {
@@ -18,6 +23,7 @@ public class OrderItem {
     @Id
     private UUID id;
 
+    @Getter(AccessLevel.NONE)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "order_id", nullable = false)
     private Order order;
@@ -31,10 +37,6 @@ public class OrderItem {
     @Column(name = "unit_price", nullable = false)
     private BigDecimal unitPrice;
 
-    protected OrderItem() {
-        // required by JPA
-    }
-
     OrderItem(Order order, UUID productId, int quantity, BigDecimal unitPrice) {
         this.id = UUID.randomUUID();
         this.order = order;
@@ -45,21 +47,5 @@ public class OrderItem {
 
     BigDecimal lineTotal() {
         return unitPrice.multiply(BigDecimal.valueOf(quantity));
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public UUID getProductId() {
-        return productId;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public BigDecimal getUnitPrice() {
-        return unitPrice;
     }
 }

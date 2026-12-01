@@ -1,5 +1,6 @@
 package pl.przemekdegorski.shop.order.service;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -17,13 +18,10 @@ import java.util.UUID;
  * It works on domain types only and knows nothing about the REST layer.
  */
 @Service
+@RequiredArgsConstructor
 public class OrderService {
 
     private final OrderRepository orderRepository;
-
-    public OrderService(OrderRepository orderRepository) {
-        this.orderRepository = orderRepository;
-    }
 
     @Transactional
     public Order placeOrder(String customerId, String currency, List<OrderLine> lines) {
