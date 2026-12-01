@@ -1,0 +1,39 @@
+### Create an order (the orderId is stored for the next requests)
+POST http://localhost:8081/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "customer-1",
+  "currency": "PLN",
+  "items": [
+    { "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "quantity": 2, "unitPrice": 10.50 },
+    { "productId": "7c9e6679-7425-40de-944b-e07fc1f90ae7", "quantity": 1, "unitPrice": 4.00 }
+  ]
+}
+
+> {% client.global.set("orderId", response.body.id); %}
+
+### Get the order
+GET http://localhost:8081/api/orders/{{orderId}}
+
+### List orders (summaries, newest first)
+GET http://localhost:8081/api/orders?page=0&size=10
+
+### Cancel the order
+POST http://localhost:8081/api/orders/{{orderId}}/cancel
+
+### Cancel again: expect 409 Conflict
+POST http://localhost:8081/api/orders/{{orderId}}/cancel
+
+### Invalid request: expect 400 with field errors
+POST http://localhost:8081/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "",
+  "currency": "PL",
+  "items": []
+}
+
+### Unknown order: expect 404
+GET http://localhost:8081/api/orders/00000000-0000-0000-0000-000000000000
