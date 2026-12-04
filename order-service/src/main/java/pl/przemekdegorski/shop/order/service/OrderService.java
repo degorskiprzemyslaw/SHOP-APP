@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import pl.przemekdegorski.shop.order.domain.Order;
 import pl.przemekdegorski.shop.order.domain.OrderLine;
 import pl.przemekdegorski.shop.order.domain.OrderNotFoundException;
+import pl.przemekdegorski.shop.order.outbox.OrderOutbox;
 import pl.przemekdegorski.shop.order.repository.OrderRepository;
 
 import java.util.List;
@@ -22,11 +23,14 @@ import java.util.UUID;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final OrderOutbox orderOutbox;
 
     @Transactional
     public Order placeOrder(String customerId, String currency, List<OrderLine> lines) {
         Order order = Order.place(customerId, currency, lines);
-        return orderRepository.save(order);
+        Order saved = orderRepository.save(order);
+        orderOutbox.orderCreated(saved);
+        return saved;
     }
 
     @Transactional(readOnly = true)
@@ -48,6 +52,7 @@ public class OrderService {
         Order order = orderRepository.findWithItemsById(id)
                 .orElseThrow(() -> new OrderNotFoundException(id));
         order.cancel();
+        orderOutbox.orderCancelled(order);
         return order; // the entity is managed, so the status change is saved when the transaction commits
     }
 }
