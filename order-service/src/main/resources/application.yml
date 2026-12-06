@@ -16,6 +16,11 @@ spring:
     enabled: true
   kafka:
     bootstrap-servers: localhost:9092
+    consumer:
+      group-id: order-service        # each service has its own group, so it gets its own copy of every message
+      auto-offset-reset: earliest    # a new group starts from the oldest available message
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
     producer:
       acks: all                  # the send is acknowledged only when all in-sync replicas have the record
       key-serializer: org.apache.kafka.common.serialization.StringSerializer

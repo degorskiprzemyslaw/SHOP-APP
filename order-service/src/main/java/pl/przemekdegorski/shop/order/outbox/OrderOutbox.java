@@ -40,6 +40,11 @@ public class OrderOutbox {
         record(order, "OrderCancelled", Topics.ORDERS_CANCELLED, mapper.toCancelledPayload(order));
     }
 
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void statusChanged(Order order) {
+        record(order, "OrderStatusChanged", Topics.ORDERS_STATUS_CHANGED, mapper.toStatusChangedPayload(order));
+    }
+
     private <T> void record(Order order, String eventType, String topic, T payload) {
         UUID eventId = UUID.randomUUID();
         Instant now = Instant.now();

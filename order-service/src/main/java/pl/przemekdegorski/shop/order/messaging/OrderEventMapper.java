@@ -16,4 +16,6 @@ public interface OrderEventMapper {
     OrderCreatedPayload.Item toItem(OrderItem item);
 
     OrderCancelledPayload toCancelledPayload(Order order);
+
+    OrderStatusChangedPayload toStatusChangedPayload(Order order);
 }

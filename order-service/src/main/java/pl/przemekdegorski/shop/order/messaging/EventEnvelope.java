@@ -1,5 +1,7 @@
 package pl.przemekdegorski.shop.order.messaging;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import java.time.Instant;
 import java.util.UUID;
 
@@ -13,6 +15,7 @@ import java.util.UUID;
  * @param orderId    id of the order, also the Kafka message key
  * @param payload    event-specific data
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public record EventEnvelope<T>(
         UUID eventId,
         String eventType,

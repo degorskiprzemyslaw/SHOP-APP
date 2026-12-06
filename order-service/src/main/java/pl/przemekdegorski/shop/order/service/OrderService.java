@@ -53,6 +53,7 @@ public class OrderService {
                 .orElseThrow(() -> new OrderNotFoundException(id));
         order.cancel();
         orderOutbox.orderCancelled(order);
+        orderOutbox.statusChanged(order);
         return order; // the entity is managed, so the status change is saved when the transaction commits
     }
 }
