@@ -89,4 +89,22 @@ class OrderOutboxTest {
         assertThat(json.get("eventType").asText()).isEqualTo("OrderCancelled");
         assertThat(json.get("orderId").asText()).isEqualTo(order.getId().toString());
     }
+
+    @Test
+    void shouldSaveStatusChangedEventWithCurrentStatusWhenStatusChanged() throws Exception {
+        // given
+        Order order = sampleOrder(UUID.randomUUID());
+        order.confirm();
+
+        // when
+        orderOutbox().statusChanged(order);
+
+        // then
+        OutboxEvent event = savedEvent();
+        assertThat(event.getTopic()).isEqualTo(Topics.ORDERS_STATUS_CHANGED);
+        assertThat(event.getEventType()).isEqualTo("OrderStatusChanged");
+        JsonNode json = objectMapper.readTree(event.getPayload());
+        assertThat(json.at("/payload/status").asText()).isEqualTo("CONFIRMED");
+        assertThat(json.at("/payload/customerId").asText()).isEqualTo("customer-1");
+    }
 }

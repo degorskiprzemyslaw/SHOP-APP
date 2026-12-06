@@ -106,6 +106,7 @@ class OrderServiceTest {
         // then
         assertThat(cancelled.getStatus()).isEqualTo(OrderStatus.CANCELLED);
         then(orderOutbox).should().orderCancelled(order);
+        then(orderOutbox).should().statusChanged(order);
     }
 
     @Test
@@ -119,6 +120,7 @@ class OrderServiceTest {
         assertThatThrownBy(() -> orderService.cancelOrder(order.getId()))
                 .isInstanceOf(IllegalOrderStateException.class);
         then(orderOutbox).should(never()).orderCancelled(any());
+        then(orderOutbox).should(never()).statusChanged(any());
     }
 
     @Test

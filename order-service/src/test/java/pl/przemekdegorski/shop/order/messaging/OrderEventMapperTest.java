@@ -48,4 +48,19 @@ class OrderEventMapperTest {
         // then
         assertThat(payload.customerId()).isEqualTo("customer-1");
     }
+
+    @Test
+    void shouldMapOrderToStatusChangedPayloadWithStatusAsText() {
+        // given
+        Order order = Order.place("customer-1", "PLN",
+                List.of(new OrderLine(UUID.randomUUID(), 1, new BigDecimal("1.00"))));
+        order.confirm();
+
+        // when
+        OrderStatusChangedPayload payload = mapper.toStatusChangedPayload(order);
+
+        // then
+        assertThat(payload.customerId()).isEqualTo("customer-1");
+        assertThat(payload.status()).isEqualTo("CONFIRMED");
+    }
 }
