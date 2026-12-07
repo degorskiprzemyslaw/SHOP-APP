@@ -1,0 +1,36 @@
+### List products (sample data comes from migration V2)
+GET http://localhost:8083/api/products
+
+### Get one of the sample products
+GET http://localhost:8083/api/products/3fa85f64-5717-4562-b3fc-2c963f66afa6
+
+### Create a product (the productId is stored for the next requests)
+POST http://localhost:8083/api/products
+Content-Type: application/json
+
+{
+  "name": "Wireless mouse",
+  "stock": 20
+}
+
+> {% client.global.set("productId", response.body.id); %}
+
+### Set the stock of the new product
+PUT http://localhost:8083/api/products/{{productId}}/stock
+Content-Type: application/json
+
+{
+  "stock": 35
+}
+
+### Invalid request: expect 400 with field errors
+POST http://localhost:8083/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "stock": -1
+}
+
+### Unknown product: expect 404
+GET http://localhost:8083/api/products/00000000-0000-0000-0000-000000000000
