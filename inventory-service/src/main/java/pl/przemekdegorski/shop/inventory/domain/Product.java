@@ -58,6 +58,14 @@ public class Product {
     }
 
     /**
+     * Tells whether the given number of units can be reserved now. It does not change anything,
+     * so a reservation of several products can be checked completely before any stock is touched.
+     */
+    public boolean canReserve(int quantity) {
+        return quantity > 0 && quantity <= stock;
+    }
+
+    /**
      * Takes units out of the available stock for a reservation.
      *
      * @throws InsufficientStockException when fewer units are available
