@@ -16,7 +16,7 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     /**
-     * Last resort for anything not handled elsewhere.  The full error goes to the log, the client gets
+     * Last resort for anything not handled elsewhere. The full error goes to the log, the client gets
      * a generic message without internal details. More specific handlers always win over this one.
      */
     @ExceptionHandler(Exception.class)
