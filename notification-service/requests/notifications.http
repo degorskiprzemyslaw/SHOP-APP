@@ -1,0 +1,8 @@
+### Notifications of a customer, newest first (use the customerId from your orders)
+GET http://localhost:8084/api/notifications?customerId=customer-1
+
+### Second page, smaller page size
+GET http://localhost:8084/api/notifications?customerId=customer-1&page=1&size=5
+
+### Missing customerId: expect 400
+GET http://localhost:8084/api/notifications

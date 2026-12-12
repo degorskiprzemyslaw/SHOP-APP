@@ -1,0 +1,22 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: notification-service
+  data:
+    mongodb:
+      # The user is created in the "admin" database by docker-compose, hence authSource=admin
+      uri: mongodb://notifications:notifications@localhost:27017/notifications?authSource=admin
+      # Spring Boot does not create the indexes declared on documents unless this is switched on
+      auto-index-creation: true
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
