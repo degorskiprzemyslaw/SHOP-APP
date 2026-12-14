@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './layout/header/header';
 import { ProductList } from './products/product-list/product-list';
@@ -10,5 +10,4 @@ import { ProductList } from './products/product-list/product-list';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('frontend');
 }

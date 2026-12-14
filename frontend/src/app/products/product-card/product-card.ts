@@ -8,7 +8,6 @@ import type { ProductResponse } from '../../models/product';
   templateUrl: './product-card.html',
 })
 export class ProductCard {
-
   readonly product = input.required<ProductResponse>();
 
   readonly addToCart = output<ProductResponse>();

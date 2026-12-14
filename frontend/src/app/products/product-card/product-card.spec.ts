@@ -1,9 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProductCard } from './product-card';
+import { ProductResponse } from '../../models/product';
 
 describe('ProductCard', () => {
   let component: ProductCard;
   let fixture: ComponentFixture<ProductCard>;
+  const product: ProductResponse = {
+    id: '1',
+    name: 'Laptop',
+    stock: 10,
+    createdAt: '2026-12-13T10:00:00Z',
+    updatedAt: '2026-12-13T10:00:00Z',
+  };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -12,6 +20,7 @@ describe('ProductCard', () => {
 
     fixture = TestBed.createComponent(ProductCard);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('product', product);
     await fixture.whenStable();
   });
 
