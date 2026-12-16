@@ -1,4 +1,4 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import type { ProductResponse } from '../../models/product';
 import { ProductCard } from '../product-card/product-card';
 import { CartService } from '../../cart/cart-service';

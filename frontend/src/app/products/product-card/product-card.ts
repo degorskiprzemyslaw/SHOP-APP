@@ -10,11 +10,11 @@ import type { ProductResponse } from '../../models/product';
 export class ProductCard {
   readonly product = input.required<ProductResponse>();
 
+  protected readonly isOutOfStock = computed(() => this.product().stock === 0);
+
   readonly addToCart = output<ProductResponse>();
 
   protected onAddClick(): void {
     this.addToCart.emit(this.product());
   }
-
-  protected readonly isOutOfStock = computed(() => this.product().stock === 0);
 }
