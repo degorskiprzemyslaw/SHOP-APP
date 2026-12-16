@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, computed } from '@angular/core';
 import type { ProductResponse } from '../../models/product';
 
 @Component({
@@ -9,6 +9,8 @@ import type { ProductResponse } from '../../models/product';
 })
 export class ProductCard {
   readonly product = input.required<ProductResponse>();
+
+  protected readonly isOutOfStock = computed(() => this.product().stock === 0);
 
   readonly addToCart = output<ProductResponse>();
 

@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import type { ProductResponse } from '../../models/product';
 import { ProductCard } from '../product-card/product-card';
+import { CartService } from '../../cart/cart-service';
 
 @Component({
   imports: [ProductCard],
@@ -33,7 +34,9 @@ export class ProductList {
     },
   ];
 
+  private readonly cart = inject(CartService);
+
   protected onAddToCart(product: ProductResponse): void {
-    console.log('Added to cart: ', product);
+    this.cart.add(product);
   }
 }
