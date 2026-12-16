@@ -1,11 +1,9 @@
-<div class="card" [class.out-of-stock]="product().stock === 0">
+<div class="card" [class.out-of-stock]="isOutOfStock()">
   <h3>{{ product().name }}</h3>
   <p>In stock: {{ product().stock }}</p>
 
-  @if (product().stock === 0) {
+  @if (isOutOfStock()) {
     <p class="out-of-stock-label">Out of stock</p>
   }
-  <button type="button" [disabled]="product().stock === 0" (click)="onAddClick()">
-    Add to cart
-  </button>
+  <button type="button" [disabled]="isOutOfStock()" (click)="onAddClick()">Add to cart</button>
 </div>
