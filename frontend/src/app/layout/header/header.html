@@ -1,9 +1,9 @@
 <header class="header">
-  <h1 class="logo">Shop</h1>
+  <a class="logo" routerLink="/products">Shop</a>
   <nav class="nav">
-    <a href="#">Products</a>
-    <a href="#">Orders</a>
-    <a href="#">Notifications</a>
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/orders" routerLinkActive="active">Orders</a>
+    <a routerLink="/notifications" routerLinkActive="active">Notifications</a>
   </nav>
-  <span>Cart ({{ cart.totalCount() }})</span>
+  <a routerLink="/cart" routerLinkActive="active">Cart ({{ cart.totalCount() }})</a>
 </header>

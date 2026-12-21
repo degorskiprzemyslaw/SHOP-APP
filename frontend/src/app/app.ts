@@ -5,7 +5,7 @@ import { ProductList } from './products/product-list/product-list';
 import { CartSummary } from './cart/cart-summary/cart-summary';
 
 @Component({
-  imports: [RouterOutlet, Header, ProductList, CartSummary],
+  imports: [RouterOutlet, Header],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
