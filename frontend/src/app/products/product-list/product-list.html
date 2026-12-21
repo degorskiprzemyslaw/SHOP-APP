@@ -1,8 +1,22 @@
 <h2>Products</h2>
-<div class="product-grid">
-  @for (product of products; track product.id) {
-    <app-product-card [product]="product" (addToCart)="onAddToCart($event)"></app-product-card>
-  } @empty {
-    <p>No products</p>
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  <div class="product-grid">
+    @for (product of products(); track product.id) {
+      <app-product-card [product]="product" (addToCart)="onAddToCart($event)"></app-product-card>
+    } @empty {
+      <p>No products</p>
+    }
+  </div>
+  @if (pageInfo(); as info) {
+    <div class="pagination">
+      <button type="button" [disabled]="!hasPrevious()" (click)="previousPage()">Previous</button>
+      <span>Page {{ info.number + 1 }} of {{ info.totalPages }}</span>
+      <button type="button" [disabled]="!hasNext()" (click)="nextPage()">Next</button>
+    </div>
   }
-</div>
+}
