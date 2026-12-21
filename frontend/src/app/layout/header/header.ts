@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { CartService } from '../../cart/cart-service';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',
