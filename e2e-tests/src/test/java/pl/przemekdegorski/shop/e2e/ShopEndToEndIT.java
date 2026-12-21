@@ -242,7 +242,10 @@ class ShopEndToEndIT {
     }
 
     private static UUID createProduct(String name, int stock) throws Exception {
-        ObjectNode body = JSON.createObjectNode().put("name", name + " " + UUID.randomUUID()).put("stock", stock);
+        ObjectNode body = JSON.createObjectNode()
+                .put("name", name + " " + UUID.randomUUID())
+                .put("price", new BigDecimal("10.50"))
+                .put("stock", stock);
         Response response = send("POST", inventoryService, "/api/products", body);
         assertThat(response.status()).isEqualTo(201);
         return UUID.fromString(response.json().get("id").asText());

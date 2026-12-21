@@ -22,6 +22,7 @@ import pl.przemekdegorski.shop.inventory.messaging.Topics;
 import pl.przemekdegorski.shop.inventory.repository.ProductRepository;
 import pl.przemekdegorski.shop.inventory.repository.ReservationRepository;
 
+import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -74,7 +75,7 @@ class InventoryFlowIntegrationTest {
     private ObjectMapper objectMapper;
 
     private Product newProduct(int stock) {
-        return productRepository.save(Product.create("Test product " + UUID.randomUUID(), stock));
+        return productRepository.save(Product.create("Test product " + UUID.randomUUID(), new BigDecimal("99.99"), stock));
     }
 
     private int stockOf(UUID productId) {
