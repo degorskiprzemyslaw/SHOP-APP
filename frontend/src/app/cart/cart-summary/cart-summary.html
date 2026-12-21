@@ -34,7 +34,7 @@
   }
 
   @if (cart.totalCount() > 0) {
-    <p class="total">Total: {{ cart.totalAmount() | currency: 'PLN ' }}</p>
+    <p class="total">Total: {{ cart.totalAmount() | currency: 'PLN' : 'PLN ' }}</p>
     <button type="button" class="clear" (click)="cart.clear()">Clear cart</button>
     <app-checkout />
   }
