@@ -8,6 +8,7 @@ describe('ProductCard', () => {
   const product: ProductResponse = {
     id: '1',
     name: 'Laptop',
+    price: 99.99,
     stock: 10,
     createdAt: '2026-12-13T10:00:00Z',
     updatedAt: '2026-12-13T10:00:00Z',

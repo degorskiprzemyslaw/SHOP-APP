@@ -4,6 +4,7 @@
   @for (item of cart.items(); track item.product.id) {
     <div class="cart-item">
       <span class="name">{{ item.product.name }}</span>
+      <p class="price">{{ item.product.price * item.quantity | currency: 'PLN ' }}</p>
 
       <div class="quantity">
         <button
@@ -28,6 +29,8 @@
   } @empty {
     <p class="empty">Your cart is empty</p>
   }
+
+  <p class="total">Total: {{ cart.totalAmount() | currency: 'PLN ' }}</p>
 
   @if (cart.totalCount() > 0) {
     <button type="button" class="clear" (click)="cart.clear()">Clear cart</button>
