@@ -21,21 +21,14 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
+import static org.hamcrest.Matchers.*;
 import static org.hamcrest.Matchers.endsWith;
-import static org.hamcrest.Matchers.not;
-import static org.hamcrest.Matchers.containsString;
-import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(ProductController.class)
 @Import(ProductMapperImpl.class)
@@ -57,8 +50,8 @@ class ProductControllerTest {
         ResultActions result = mockMvc.perform(post("/api/products")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                    { "name": "Keyboard", "price": 99.99, "stock": 10 }
-                    """));
+                        { "name": "Keyboard", "price": 99.99, "stock": 10 }
+                        """));
 
         // then
         result.andExpect(status().isCreated())
@@ -75,8 +68,8 @@ class ProductControllerTest {
         ResultActions result = mockMvc.perform(post("/api/products")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                    { "name": "", "price": -1, "stock": -1 }
-                    """));
+                        { "name": "", "price": -1, "stock": -1 }
+                        """));
 
         // then
         result.andExpect(status().isBadRequest())
@@ -208,8 +201,8 @@ class ProductControllerTest {
         ResultActions result = mockMvc.perform(post("/api/products")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                    { "name": "Keyboard", "stock": 10 }
-                    """));
+                        { "name": "Keyboard", "stock": 10 }
+                        """));
 
         // then
         result.andExpect(status().isBadRequest())
@@ -223,8 +216,8 @@ class ProductControllerTest {
         ResultActions result = mockMvc.perform(post("/api/products")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                    { "name": "Keyboard", "price": 9.999, "stock": 10 }
-                    """));
+                        { "name": "Keyboard", "price": 9.999, "stock": 10 }
+                        """));
 
         // then
         result.andExpect(status().isBadRequest())

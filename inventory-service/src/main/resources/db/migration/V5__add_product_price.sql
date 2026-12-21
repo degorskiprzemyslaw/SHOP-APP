@@ -1,3 +1,6 @@
+-- Products get a price in the shop currency. The column is added as nullable first,
+-- filled for existing rows, and only then made NOT NULL, so the migration also works
+-- on a database that already contains products.
 ALTER TABLE products ADD COLUMN price NUMERIC(19, 2);
 
 UPDATE products SET price = 349.00 WHERE id = '3fa85f64-5717-4562-b3fc-2c963f66afa6';

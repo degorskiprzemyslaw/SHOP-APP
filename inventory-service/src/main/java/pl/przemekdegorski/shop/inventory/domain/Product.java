@@ -1,10 +1,6 @@
 package pl.przemekdegorski.shop.inventory.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Version;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -125,7 +121,7 @@ public class Product {
 
     private static void requireValidPrice(BigDecimal price) {
         if (price == null || price.signum() < 0) {
-            throw new IllegalArgumentException("price must not be negative");
+            throw new IllegalArgumentException("price must not be null or negative");
         }
     }
 }

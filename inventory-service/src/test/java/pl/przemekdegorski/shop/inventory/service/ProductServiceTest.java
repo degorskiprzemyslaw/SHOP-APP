@@ -42,6 +42,7 @@ class ProductServiceTest {
 
         // then
         assertThat(product.getName()).isEqualTo("Keyboard");
+        assertThat(product.getPrice()).isEqualByComparingTo("99.99");
         assertThat(product.getStock()).isEqualTo(10);
         then(productRepository).should().save(product);
     }
