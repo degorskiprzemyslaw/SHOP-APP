@@ -1,11 +1,11 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import type { ProductResponse } from '../../models/product';
 import { ProductCard } from '../product-card/product-card';
 import { CartService } from '../../cart/cart-service';
 import { ProductService } from '../product-service';
 import type { Page } from '../../models/page';
 
-const PAGE_SIZE = 2;
+const PAGE_SIZE = 20;
 
 @Component({
   imports: [ProductCard],
@@ -13,7 +13,7 @@ const PAGE_SIZE = 2;
   styleUrl: './product-list.scss',
   templateUrl: './product-list.html',
 })
-export class ProductList {
+export class ProductList implements OnInit {
   private readonly cart = inject(CartService);
 
   private readonly productService = inject(ProductService);
@@ -26,12 +26,22 @@ export class ProductList {
 
   protected readonly pageInfo = signal<Page | null>(null);
 
-  protected onAddToCart(product: ProductResponse): void {
-    this.cart.add(product);
-  }
+  protected readonly hasPrevious = computed(() => {
+    const info = this.pageInfo();
+    return info !== null && info.number > 0;
+  });
+
+  protected readonly hasNext = computed(() => {
+    const info = this.pageInfo();
+    return info !== null && info.number < info.totalPages - 1;
+  });
 
   ngOnInit(): void {
     this.load(0);
+  }
+
+  protected onAddToCart(product: ProductResponse): void {
+    this.cart.add(product);
   }
 
   private load(page: number): void {
@@ -50,16 +60,6 @@ export class ProductList {
       },
     });
   }
-
-  protected readonly hasPrevious = computed(() => {
-    const info = this.pageInfo();
-    return info !== null && info.number > 0;
-  });
-
-  protected readonly hasNext = computed(() => {
-    const info = this.pageInfo();
-    return info !== null && info.number < info.totalPages - 1;
-  });
 
   protected previousPage(): void {
     const info = this.pageInfo();
