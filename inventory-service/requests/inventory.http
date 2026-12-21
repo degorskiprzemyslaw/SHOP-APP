@@ -1,4 +1,4 @@
-### List products (sample data comes from migration V2)
+### List products (sample data comes from migrations V2 and V5)
 GET http://localhost:8083/api/products
 
 ### Get one of the sample products
@@ -10,6 +10,7 @@ Content-Type: application/json
 
 {
   "name": "Wireless mouse",
+  "price": 89.90,
   "stock": 20
 }
 
@@ -29,7 +30,18 @@ Content-Type: application/json
 
 {
   "name": "",
+  "price": -1,
   "stock": -1
+}
+
+### Invalid price (more than two decimal places): expect 400
+POST http://localhost:8083/api/products
+Content-Type: application/json
+
+{
+  "name": "Wireless mouse",
+  "price": 89.999,
+  "stock": 20
 }
 
 ### Unknown product: expect 404

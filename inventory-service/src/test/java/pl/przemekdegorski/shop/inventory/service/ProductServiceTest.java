@@ -12,6 +12,7 @@ import pl.przemekdegorski.shop.inventory.domain.Product;
 import pl.przemekdegorski.shop.inventory.domain.ProductNotFoundException;
 import pl.przemekdegorski.shop.inventory.repository.ProductRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -37,7 +38,7 @@ class ProductServiceTest {
         given(productRepository.save(any(Product.class))).willAnswer(invocation -> invocation.getArgument(0));
 
         // when
-        Product product = productService.createProduct("Keyboard", 10);
+        Product product = productService.createProduct("Keyboard", new BigDecimal("99.99"), 10);
 
         // then
         assertThat(product.getName()).isEqualTo("Keyboard");
@@ -48,7 +49,7 @@ class ProductServiceTest {
     @Test
     void shouldReturnProductWhenProductExists() {
         // given
-        Product product = Product.create("Keyboard", 10);
+        Product product = Product.create("Keyboard", new BigDecimal("99.99"), 10);
         given(productRepository.findById(product.getId())).willReturn(Optional.of(product));
 
         // when
@@ -73,7 +74,7 @@ class ProductServiceTest {
     void shouldReturnPageOfProductsWhenListing() {
         // given
         PageRequest pageable = PageRequest.of(0, 20);
-        Page<Product> page = new PageImpl<>(List.of(Product.create("Keyboard", 10)), pageable, 1);
+        Page<Product> page = new PageImpl<>(List.of(Product.create("Keyboard", new BigDecimal("99.99"), 10)), pageable, 1);
         given(productRepository.findAll(pageable)).willReturn(page);
 
         // when
@@ -86,7 +87,7 @@ class ProductServiceTest {
     @Test
     void shouldChangeStockWhenUpdatingStockOfExistingProduct() {
         // given
-        Product product = Product.create("Keyboard", 10);
+        Product product = Product.create("Keyboard", new BigDecimal("99.99"), 10);
         given(productRepository.findById(product.getId())).willReturn(Optional.of(product));
 
         // when

@@ -22,6 +22,7 @@ import pl.przemekdegorski.shop.inventory.api.mapper.ProductMapper;
 import pl.przemekdegorski.shop.inventory.domain.Product;
 import pl.przemekdegorski.shop.inventory.service.ProductService;
 
+import java.math.BigDecimal;
 import java.net.URI;
 import java.util.UUID;
 
@@ -39,7 +40,7 @@ public class ProductController {
      */
     @PostMapping
     public ResponseEntity<ProductResponse> create(@Valid @RequestBody CreateProductRequest request) {
-        Product product = productService.createProduct(request.name(), request.stock());
+        Product product = productService.createProduct(request.name(), request.price(), request.stock());
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")

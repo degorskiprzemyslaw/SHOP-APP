@@ -16,6 +16,7 @@ import pl.przemekdegorski.shop.inventory.repository.ProcessedEventRepository;
 import pl.przemekdegorski.shop.inventory.repository.ProductRepository;
 import pl.przemekdegorski.shop.inventory.repository.ReservationRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -64,7 +65,7 @@ class ReservationServiceTest {
     @Test
     void shouldReserveStockAndRecordReservedEventWhenEnoughStock() {
         // given
-        Product product = Product.create("Keyboard", 10);
+        Product product = Product.create("Keyboard", new BigDecimal("99.99"), 10);
         givenProducts(product);
         givenSavedReservationsAreReturned();
 
@@ -84,8 +85,8 @@ class ReservationServiceTest {
     @Test
     void shouldRejectWholeOrderAndChangeNothingWhenAnyProductHasTooLittleStock() {
         // given
-        Product enough = Product.create("Keyboard", 10);
-        Product tooLittle = Product.create("Cable", 1);
+        Product enough = Product.create("Keyboard", new BigDecimal("99.99"), 10);
+        Product tooLittle = Product.create("Cable", new BigDecimal("99.99"), 1);
         givenProducts(enough, tooLittle);
 
         // when
@@ -105,7 +106,7 @@ class ReservationServiceTest {
     @Test
     void shouldMentionProductAndNumbersInReasonWhenStockIsTooLow() {
         // given
-        Product product = Product.create("Cable", 3);
+        Product product = Product.create("Cable", new BigDecimal("99.99"), 3);
         givenProducts(product);
 
         // when
@@ -139,7 +140,7 @@ class ReservationServiceTest {
     @Test
     void shouldSumQuantitiesWhenSameProductAppearsInSeveralLines() {
         // given: 2 + 3 = 5 units are needed, only 4 are available
-        Product product = Product.create("Keyboard", 4);
+        Product product = Product.create("Keyboard", new BigDecimal("99.99"), 4);
         givenProducts(product);
 
         // when
@@ -155,7 +156,7 @@ class ReservationServiceTest {
     @Test
     void shouldReserveSumOfQuantitiesWhenSameProductAppearsInSeveralLinesAndStockIsEnough() {
         // given
-        Product product = Product.create("Keyboard", 10);
+        Product product = Product.create("Keyboard", new BigDecimal("99.99"), 10);
         givenProducts(product);
         givenSavedReservationsAreReturned();
 
@@ -203,7 +204,7 @@ class ReservationServiceTest {
     @Test
     void shouldReturnStockWhenReservationIsReleased() {
         // given
-        Product product = Product.create("Keyboard", 5);
+        Product product = Product.create("Keyboard", new BigDecimal("99.99"), 5);
         Reservation reservation = Reservation.create(orderId, List.of(new ReservationLine(product.getId(), 2)));
         given(reservationRepository.findWithItemsByOrderId(orderId)).willReturn(Optional.of(reservation));
         givenProducts(product);
@@ -220,7 +221,7 @@ class ReservationServiceTest {
     @Test
     void shouldNotReturnStockAgainWhenReservationWasAlreadyReleased() {
         // given
-        Product product = Product.create("Keyboard", 5);
+        Product product = Product.create("Keyboard", new BigDecimal("99.99"), 5);
         Reservation reservation = Reservation.create(orderId, List.of(new ReservationLine(product.getId(), 2)));
         reservation.release();
         given(reservationRepository.findWithItemsByOrderId(orderId)).willReturn(Optional.of(reservation));

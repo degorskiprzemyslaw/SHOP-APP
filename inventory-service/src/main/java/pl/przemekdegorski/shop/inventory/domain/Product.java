@@ -9,6 +9,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -32,6 +33,9 @@ public class Product {
     @Column(nullable = false)
     private String name;
 
+    @Column(nullable = false, precision = 19, scale = 2)
+    private BigDecimal price;
+
     @Column(nullable = false)
     private int stock;
 
@@ -44,13 +48,15 @@ public class Product {
     @Version
     private Long version;
 
-    public static Product create(String name, int stock) {
+    public static Product create(String name, BigDecimal price, int stock) {
         requireName(name);
+        requireValidPrice(price);
         requireNotNegative(stock);
 
         Product product = new Product();
         product.id = UUID.randomUUID();
         product.name = name;
+        product.price = price;
         product.stock = stock;
         product.createdAt = Instant.now();
         product.updatedAt = product.createdAt;
@@ -114,6 +120,12 @@ public class Product {
     private static void requireNotNegative(int stock) {
         if (stock < 0) {
             throw new IllegalArgumentException("stock must not be negative");
+        }
+    }
+
+    private static void requireValidPrice(BigDecimal price) {
+        if (price == null || price.signum() < 0) {
+            throw new IllegalArgumentException("price must not be negative");
         }
     }
 }
