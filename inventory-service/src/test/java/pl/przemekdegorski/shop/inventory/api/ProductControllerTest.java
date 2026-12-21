@@ -17,24 +17,18 @@ import pl.przemekdegorski.shop.inventory.domain.Product;
 import pl.przemekdegorski.shop.inventory.domain.ProductNotFoundException;
 import pl.przemekdegorski.shop.inventory.service.ProductService;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
+import static org.hamcrest.Matchers.*;
 import static org.hamcrest.Matchers.endsWith;
-import static org.hamcrest.Matchers.not;
-import static org.hamcrest.Matchers.containsString;
-import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(ProductController.class)
 @Import(ProductMapperImpl.class)
@@ -49,14 +43,14 @@ class ProductControllerTest {
     @Test
     void shouldReturnCreatedWithLocationWhenCreatingProduct() throws Exception {
         // given
-        Product product = Product.create("Keyboard", 10);
-        given(productService.createProduct(anyString(), anyInt())).willReturn(product);
+        Product product = Product.create("Keyboard", new BigDecimal("99.99"), 10);
+        given(productService.createProduct(anyString(), any(BigDecimal.class), anyInt())).willReturn(product);
 
         // when
         ResultActions result = mockMvc.perform(post("/api/products")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                        { "name": "Keyboard", "stock": 10 }
+                        { "name": "Keyboard", "price": 99.99, "stock": 10 }
                         """));
 
         // then
@@ -64,6 +58,7 @@ class ProductControllerTest {
                 .andExpect(header().string("Location", endsWith("/api/products/" + product.getId())))
                 .andExpect(jsonPath("$.id").value(product.getId().toString()))
                 .andExpect(jsonPath("$.name").value("Keyboard"))
+                .andExpect(jsonPath("$.price").value(99.99))
                 .andExpect(jsonPath("$.stock").value(10));
     }
 
@@ -73,13 +68,14 @@ class ProductControllerTest {
         ResultActions result = mockMvc.perform(post("/api/products")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                        { "name": "", "stock": -1 }
+                        { "name": "", "price": -1, "stock": -1 }
                         """));
 
         // then
         result.andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.title").value("Validation failed"))
                 .andExpect(jsonPath("$.errors.name").exists())
+                .andExpect(jsonPath("$.errors.price").exists())
                 .andExpect(jsonPath("$.errors.stock").exists());
         then(productService).shouldHaveNoInteractions();
     }
@@ -90,7 +86,7 @@ class ProductControllerTest {
         ResultActions result = mockMvc.perform(post("/api/products")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                        { "name": "Keyboard" }
+                        { "name": "Keyboard", "price": 99.99 }
                         """));
 
         // then
@@ -102,7 +98,7 @@ class ProductControllerTest {
     @Test
     void shouldReturnProductWhenProductExists() throws Exception {
         // given
-        Product product = Product.create("Keyboard", 10);
+        Product product = Product.create("Keyboard", new BigDecimal("99.99"), 10);
         given(productService.getProduct(product.getId())).willReturn(product);
 
         // when
@@ -134,7 +130,7 @@ class ProductControllerTest {
         // given
         Pageable pageable = PageRequest.of(0, 20);
         given(productService.getProducts(any(Pageable.class)))
-                .willReturn(new PageImpl<>(List.of(Product.create("Keyboard", 10)), pageable, 1));
+                .willReturn(new PageImpl<>(List.of(Product.create("Keyboard", new BigDecimal("99.99"), 10)), pageable, 1));
 
         // when
         ResultActions result = mockMvc.perform(get("/api/products"));
@@ -149,7 +145,7 @@ class ProductControllerTest {
     @Test
     void shouldReturnUpdatedProductWhenUpdatingStock() throws Exception {
         // given
-        Product product = Product.create("Keyboard", 10);
+        Product product = Product.create("Keyboard", new BigDecimal("99.99"), 10);
         product.changeStock(50);
         given(productService.updateStock(product.getId(), 50)).willReturn(product);
 
@@ -197,5 +193,35 @@ class ProductControllerTest {
         result.andExpect(status().isInternalServerError())
                 .andExpect(jsonPath("$.title").value("Internal server error"))
                 .andExpect(content().string(not(containsString("secret internal detail"))));
+    }
+
+    @Test
+    void shouldReturnBadRequestWhenPriceIsMissing() throws Exception {
+        // when
+        ResultActions result = mockMvc.perform(post("/api/products")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        { "name": "Keyboard", "stock": 10 }
+                        """));
+
+        // then
+        result.andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.price").exists());
+        then(productService).shouldHaveNoInteractions();
+    }
+
+    @Test
+    void shouldReturnBadRequestWhenPriceHasMoreThanTwoDecimalPlaces() throws Exception {
+        // when
+        ResultActions result = mockMvc.perform(post("/api/products")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        { "name": "Keyboard", "price": 9.999, "stock": 10 }
+                        """));
+
+        // then
+        result.andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.price").exists());
+        then(productService).shouldHaveNoInteractions();
     }
 }

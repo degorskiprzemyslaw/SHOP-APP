@@ -9,6 +9,7 @@ import pl.przemekdegorski.shop.inventory.domain.Product;
 import pl.przemekdegorski.shop.inventory.domain.ProductNotFoundException;
 import pl.przemekdegorski.shop.inventory.repository.ProductRepository;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 /**
@@ -21,8 +22,8 @@ public class ProductService {
     private final ProductRepository productRepository;
 
     @Transactional
-    public Product createProduct(String name, int stock) {
-        return productRepository.save(Product.create(name, stock));
+    public Product createProduct(String name, BigDecimal price, int stock) {
+        return productRepository.save(Product.create(name, price, stock));
     }
 
     @Transactional(readOnly = true)

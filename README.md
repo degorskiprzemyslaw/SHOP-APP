@@ -210,7 +210,7 @@ Request:
   "customerId": "customer-1",
   "currency": "PLN",
   "items": [
-    { "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "quantity": 2, "unitPrice": 10.50 }
+    { "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "quantity": 2, "unitPrice": 349.00 }
   ]
 }
 ```
@@ -222,10 +222,10 @@ Response (the order is accepted, the final status comes later):
   "id": "0b0c6e0e-6f0a-4a77-9c0e-6b5c3c1f2a11",
   "customerId": "customer-1",
   "status": "PENDING",
-  "totalAmount": 21.00,
+  "totalAmount": 698.00,
   "currency": "PLN",
   "items": [
-    { "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "quantity": 2, "unitPrice": 10.50 }
+    { "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "quantity": 2, "unitPrice": 349.00 }
   ],
   "createdAt": "2026-12-12T12:00:00Z",
   "updatedAt": "2026-12-12T12:00:00Z"
@@ -247,22 +247,22 @@ Validation error (400):
 
 Stock levels and reservations. Reservations are created and released from Kafka events, not through REST.
 Consumes `orders.created` and `orders.cancelled`, publishes `inventory.reserved` and `inventory.rejected`.
-Two sample products are inserted by a Flyway migration.
+Two sample products are inserted by Flyway migrations (V2 adds them, V5 adds their prices).
 
 | Method and path | Description | Success |
 |---|---|---|
-| `GET /api/products` | Products with their available stock, sorted by name | 200 |
+| `GET /api/products` | Products with their price and available stock, sorted by name | 200 |
 | `GET /api/products/{id}` | One product | 200 |
-| `POST /api/products` | Create a product with an initial stock | 201 + `Location` |
+| `POST /api/products` | Create a product with a price and an initial stock | 201 + `Location` |
 | `PUT /api/products/{id}/stock` | Set the available stock to an absolute value (manual correction) | 200 |
 
-`stock` is the number of units available for new reservations: a reservation decreases it, a release
-increases it.
+`price` is the unit price in the shop currency, with at most two decimal places. `stock` is the number of
+units available for new reservations: a reservation decreases it, a release increases it.
 
-| Sample product | Id | Stock |
-|---|---|---|
-| Mechanical keyboard | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | 100 |
-| USB-C cable | `7c9e6679-7425-40de-944b-e07fc1f90ae7` | 5 |
+| Sample product | Id | Price | Stock |
+|---|---|---|---|
+| Mechanical keyboard | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | 349.00 | 100 |
+| USB-C cable | `7c9e6679-7425-40de-944b-e07fc1f90ae7` | 29.99 | 5 |
 
 ### notification-service (port 8084, MongoDB `notifications`)
 
@@ -428,7 +428,7 @@ curl -i -X POST http://localhost:8081/api/orders -H 'Content-Type: application/j
   "customerId": "customer-1",
   "currency": "PLN",
   "items": [
-    { "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "quantity": 2, "unitPrice": 10.50 }
+    { "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "quantity": 2, "unitPrice": 349.00 }
   ]
 }'
 
@@ -514,7 +514,7 @@ docker exec -it shop-inventory-db psql -U inventory -d inventory_db
 select id, status from orders;
 select event_type, topic, published_at from outbox_event;   -- published_at is NULL until the row is sent
 select order_id, status from reservations;                  -- in inventory_db
-select name, stock from products;                           -- in inventory_db
+select name, price, stock from products;                    -- in inventory_db
 ```
 
 **MongoDB** (`mongosh`, or MongoDB Compass with `mongodb://notifications:notifications@localhost:27017/?authSource=admin`):
@@ -584,8 +584,9 @@ creates or changes entities, which have no setters.
 
 This project is a demonstration, so some things are deliberately simple or out of scope:
 
-- There is no authentication or authorization. `customerId` is plain text supplied by the client and the unit
-  price is supplied by the client too.
+- There is no authentication or authorization. `customerId` is plain text supplied by the client.
+- The unit price of an order item is supplied by the client. order-service does not check it against the
+  product price kept by inventory-service, so the example requests use an arbitrary price.
 - The reason of a rejection is published in `inventory.rejected` and logged by order-service, but it is not
   stored in the order or shown in the notification.
 - Notification delivery is simulated (the notification is stored and logged). A real channel would need a
