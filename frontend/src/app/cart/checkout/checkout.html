@@ -1,0 +1,35 @@
+<form class="checkout" [formGroup]="form" (ngSubmit)="submit()">
+  <h3>Checkout</h3>
+
+  <label for="customerId">Customer ID</label>
+  <input
+    id="customerId"
+    type="text"
+    formControlName="customerId"
+    placeholder="e.g. customer-1"
+    [class.invalid]="form.controls.customerId.touched && form.controls.customerId.invalid"
+  />
+  @if (form.controls.customerId.touched && form.controls.customerId.hasError('required')) {
+    <p class="field-error">Customer ID is required.</p>
+  }
+  @if (form.controls.customerId.hasError('maxlength')) {
+    <p class="field-error">Customer ID can have at most 64 characters.</p>
+  }
+
+  <label class="terms">
+    <input type="checkbox" formControlName="acceptTerms" />
+    I accept the terms
+  </label>
+
+  @if (form.controls.acceptTerms.touched && form.controls.acceptTerms.hasError('required')) {
+    <p class="field-error">You must accept the terms.</p>
+  }
+
+  @if (errorMessage(); as message) {
+    <p class="form-error">{{ message }}</p>
+  }
+
+  <button type="submit" [disabled]="submitting()">
+    {{ submitting() ? 'Placing order…' : 'Place order' }}
+  </button>
+</form>

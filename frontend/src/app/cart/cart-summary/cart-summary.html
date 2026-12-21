@@ -23,6 +23,10 @@
         </button>
       </div>
 
+      <span class="line-total">
+        {{ item.product.price * item.quantity | currency: 'PLN' : 'PLN ' }}
+      </span>
+
       <button type="button" class="remove" (click)="cart.remove(item.product.id)">Remove</button>
     </div>
   } @empty {
@@ -30,6 +34,8 @@
   }
 
   @if (cart.totalCount() > 0) {
+    <p class="total">Total: {{ cart.totalAmount() | currency: 'PLN' : 'PLN ' }}</p>
     <button type="button" class="clear" (click)="cart.clear()">Clear cart</button>
+    <app-checkout />
   }
 </section>

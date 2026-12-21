@@ -9,6 +9,10 @@ export class CartService {
 
   readonly totalCount = computed(() => this._items().reduce((sum, item) => sum + item.quantity, 0));
 
+  readonly totalAmount = computed(() =>
+    this._items().reduce((sum, item) => sum + item.product.price * item.quantity, 0),
+  );
+
   add(product: ProductResponse): void {
     const items = this._items();
     const existing = items.find((item) => item.product.id === product.id);

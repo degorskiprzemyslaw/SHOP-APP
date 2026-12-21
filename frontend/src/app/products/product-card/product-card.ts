@@ -1,8 +1,9 @@
 import { Component, input, output, computed } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import type { ProductResponse } from '../../models/product';
 
 @Component({
-  imports: [],
+  imports: [CurrencyPipe],
   selector: 'app-product-card',
   styleUrl: './product-card.scss',
   templateUrl: './product-card.html',
