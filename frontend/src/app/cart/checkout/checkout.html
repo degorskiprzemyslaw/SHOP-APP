@@ -1,0 +1,13 @@
+<form class="checkout" [formGroup]="form" (ngSubmit)="submit()">
+  <h3>Checkout</h3>
+
+  <label for="customerId">Customer ID</label>
+  <input id="customerId" type="text" formControlName="customerId" placeholder="e.g. customer-1" />
+
+  <label class="terms">
+    <input type="checkbox" formControlName="acceptTerms" />
+    I accept the terms
+  </label>
+
+  <button type="submit">Place order</button>
+</form>

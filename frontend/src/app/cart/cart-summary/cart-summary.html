@@ -4,7 +4,6 @@
   @for (item of cart.items(); track item.product.id) {
     <div class="cart-item">
       <span class="name">{{ item.product.name }}</span>
-      <p class="price">{{ item.product.price * item.quantity | currency: 'PLN ' }}</p>
 
       <div class="quantity">
         <button
@@ -24,15 +23,19 @@
         </button>
       </div>
 
+      <span class="line-total">
+        {{ item.product.price * item.quantity | currency: 'PLN' : 'PLN ' }}
+      </span>
+
       <button type="button" class="remove" (click)="cart.remove(item.product.id)">Remove</button>
     </div>
   } @empty {
     <p class="empty">Your cart is empty</p>
   }
 
-  <p class="total">Total: {{ cart.totalAmount() | currency: 'PLN ' }}</p>
-
   @if (cart.totalCount() > 0) {
+    <p class="total">Total: {{ cart.totalAmount() | currency: 'PLN ' }}</p>
     <button type="button" class="clear" (click)="cart.clear()">Clear cart</button>
+    <app-checkout />
   }
 </section>
