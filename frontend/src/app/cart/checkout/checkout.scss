@@ -1,6 +1,7 @@
 $border-color: #ddd;
 $accent: #3f51b5;
 $muted: #777;
+$danger: #c62828;
 
 .checkout {
   display: flex;
@@ -52,5 +53,29 @@ $muted: #777;
     &:hover {
       opacity: 0.9;
     }
+  }
+
+  input.invalid {
+    border-color: $danger;
+  }
+
+  .field-error {
+    margin: 0;
+    font-size: 0.85rem;
+    color: $danger;
+  }
+
+  .form-error {
+    margin: 8px 0 0;
+    padding: 8px 12px;
+    border: 1px solid $danger;
+    border-radius: 4px;
+    background: #fdecea;
+    color: $danger;
+  }
+
+  button[type='submit']:disabled {
+    opacity: 0.6;
+    cursor: wait;
   }
 }
