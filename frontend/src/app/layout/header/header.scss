@@ -6,8 +6,8 @@
   border-bottom: 1px solid #ddd;
 
   a {
-    color: inherit; // linki w kolorze tekstu, a nie domyślnym niebieskim
-    text-decoration: none; // bez podkreślenia
+    color: inherit;
+    text-decoration: none;
 
     &:hover {
       text-decoration: underline;
