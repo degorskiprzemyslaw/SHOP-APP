@@ -5,11 +5,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import pl.przemekdegorski.shop.order.domain.IllegalOrderStateException;
-import pl.przemekdegorski.shop.order.domain.Order;
-import pl.przemekdegorski.shop.order.domain.OrderLine;
-import pl.przemekdegorski.shop.order.domain.OrderNotFoundException;
-import pl.przemekdegorski.shop.order.domain.OrderStatus;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import pl.przemekdegorski.shop.order.domain.*;
 import pl.przemekdegorski.shop.order.outbox.OrderOutbox;
 import pl.przemekdegorski.shop.order.repository.OrderRepository;
 
@@ -81,6 +81,51 @@ class OrderServiceTest {
 
         // then
         assertThat(result).isSameAs(order);
+    }
+
+    @Test
+    void shouldReturnAllOrdersWhenCustomerIdIsNotGiven() {
+        // given
+        PageRequest pageable = PageRequest.of(0, 20);
+        Page<Order> page = new PageImpl<>(List.of(sampleOrder()), pageable, 1);
+        given(orderRepository.findAll(pageable)).willReturn(page);
+
+        // when
+        Page<Order> result = orderService.getOrders(null, pageable);
+
+        // then
+        assertThat(result).isSameAs(page);
+        then(orderRepository).should(never()).findByCustomerId(any(), any());
+    }
+
+    @Test
+    void shouldReturnAllOrdersWhenCustomerIdIsBlank() {
+        // given
+        PageRequest pageable = PageRequest.of(0, 20);
+        Page<Order> page = new PageImpl<>(List.of(sampleOrder()), pageable, 1);
+        given(orderRepository.findAll(pageable)).willReturn(page);
+
+        // when
+        Page<Order> result = orderService.getOrders("  ", pageable);
+
+        // then
+        assertThat(result).isSameAs(page);
+        then(orderRepository).should(never()).findByCustomerId(any(), any());
+    }
+
+    @Test
+    void shouldReturnOrdersOfCustomerWhenCustomerIdIsGiven() {
+        // given
+        PageRequest pageable = PageRequest.of(0, 20);
+        Page<Order> page = new PageImpl<>(List.of(sampleOrder()), pageable, 1);
+        given(orderRepository.findByCustomerId("customer-1", pageable)).willReturn(page);
+
+        // when
+        Page<Order> result = orderService.getOrders("customer-1", pageable);
+
+        // then
+        assertThat(result).isSameAs(page);
+        then(orderRepository).should(never()).findAll(any(Pageable.class));
     }
 
     @Test

@@ -200,8 +200,11 @@ and `inventory.rejected`.
 |---|---|---|
 | `POST /api/orders` | Place an order. It starts as `PENDING` and is processed asynchronously | 202 + `Location` |
 | `GET /api/orders/{id}` | One order with its items and current status | 200 |
-| `GET /api/orders` | Order summaries (no items), newest first | 200 |
+| `GET /api/orders` | Order summaries (no items), newest first. Optional `customerId` returns only the orders of that customer | 200 |
 | `POST /api/orders/{id}/cancel` | Cancel a `PENDING` or `CONFIRMED` order | 200 |
+
+With `customerId`, a customer without orders (or one that does not exist) gets an empty page, not an error:
+the service keeps no list of customers.
 
 Request:
 
@@ -584,7 +587,8 @@ creates or changes entities, which have no setters.
 
 This project is a demonstration, so some things are deliberately simple or out of scope:
 
-- There is no authentication or authorization. `customerId` is plain text supplied by the client.
+- There is no authentication or authorization. `customerId` is plain text supplied by the client, so anyone
+  who knows a customer id can list that customer's orders and notifications.
 - The unit price of an order item is supplied by the client. order-service does not check it against the
   product price kept by inventory-service, so the example requests use an arbitrary price.
 - The reason of a rejection is published in `inventory.rejected` and logged by order-service, but it is not
