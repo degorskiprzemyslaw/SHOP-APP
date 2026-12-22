@@ -1,2 +1,55 @@
-<h2>Orders</h2>
-<p>Coming soon...</p>
+<h2>My orders</h2>
+
+<form class="customer" (submit)="$event.preventDefault(); showOrders()">
+  <label for="customerId">Customer ID</label>
+  <input
+    id="customerId"
+    type="text"
+    [formControl]="customerControl"
+    placeholder="e.g. customer-1"
+  />
+  <button type="submit" [disabled]="customerControl.invalid">Show orders</button>
+</form>
+
+@if (!customer.customerId()) {
+  <p class="hint">Enter your customer ID or place an order to see your orders here.</p>
+} @else if (loading()) {
+  <p>Loading…</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  <table class="orders">
+    <thead>
+      <tr>
+        <th>Placed</th>
+        <th>Status</th>
+        <th>Total</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (order of orders(); track order.id) {
+        <tr>
+          <td>{{ order.createdAt | date: 'medium' }}</td>
+          <td><app-status-badge [status]="order.status" /></td>
+          <td>{{ order.totalAmount | currency: order.currency : order.currency + ' ' }}</td>
+          <td><a [routerLink]="['/orders', order.id]">Details</a></td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4">No orders yet.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (pageInfo(); as info) {
+    @if (info.totalPages > 1) {
+      <div class="pagination">
+        <button type="button" [disabled]="!hasPrevious()" (click)="previousPage()">Previous</button>
+        <span>Page {{ info.number + 1 }} of {{ info.totalPages }}</span>
+        <button type="button" [disabled]="!hasNext()" (click)="nextPage()">Next</button>
+      </div>
+    }
+  }
+}

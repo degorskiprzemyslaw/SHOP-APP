@@ -5,6 +5,7 @@ import { CartService } from '../cart-service';
 import { OrderService } from '../../orders/order-service';
 import type { CreateOrderRequest } from '../../models/order';
 import { HttpErrorResponse } from '@angular/common/http';
+import { CustomerService } from '../../customer/customer-service';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -17,12 +18,13 @@ export class Checkout {
   private readonly cart = inject(CartService);
   private readonly orderService = inject(OrderService);
   private readonly router = inject(Router);
+  private readonly customer = inject(CustomerService);
 
   protected readonly submitting = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
 
   protected readonly form = this.fb.group({
-    customerId: ['', [Validators.required, Validators.maxLength(64)]],
+    customerId: [this.customer.customerId() ?? '', [Validators.required, Validators.maxLength(64)]],
     acceptTerms: [false, Validators.requiredTrue],
   });
 
@@ -52,6 +54,7 @@ export class Checkout {
     this.orderService.createOrder(request).subscribe({
       next: (order) => {
         this.submitting.set(false);
+        this.customer.setCustomer(customerId);
         this.cart.clear();
         this.router.navigate(['/orders', order.id]);
       },
