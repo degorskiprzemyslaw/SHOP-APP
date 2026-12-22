@@ -1,6 +1,6 @@
 <h2>Products</h2>
 
-@if (loading()) {
+@if (loading() && products().length === 0) {
   <p>Loading…</p>
 } @else if (error()) {
   <p class="error">{{ error() }}</p>

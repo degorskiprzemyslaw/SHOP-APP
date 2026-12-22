@@ -11,6 +11,8 @@ import { StatusBadge } from '../status-badge/status-badge';
 import type { OrderSummaryResponse } from '../../models/order';
 import type { Page } from '../../models/page';
 import { PricePipe } from '../../shared/price-pipe';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 const PAGE_SIZE = 10;
 
@@ -24,6 +26,8 @@ const PAGE_SIZE = 10;
     MatTableModule,
     MatPaginatorModule,
     MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
   ],
   selector: 'app-order-list',
   styleUrl: './order-list.scss',

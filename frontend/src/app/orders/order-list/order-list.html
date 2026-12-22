@@ -1,14 +1,13 @@
 <h2>My orders</h2>
 
 <form class="customer" (submit)="$event.preventDefault(); showOrders()">
-  <label for="customerId">Customer ID</label>
-  <input
-    id="customerId"
-    type="text"
-    [formControl]="customerControl"
-    placeholder="e.g. customer-1"
-  />
-  <button type="submit" [disabled]="customerControl.invalid">Show orders</button>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Customer ID</mat-label>
+    <input matInput [formControl]="customerControl" placeholder="e.g. customer-1" />
+  </mat-form-field>
+  <button matButton="outlined" type="submit" [disabled]="customerControl.invalid">
+    Show orders
+  </button>
 </form>
 
 @if (!customer.customerId()) {
