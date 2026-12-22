@@ -1,2 +1,56 @@
-<h2>Order details</h2>
-<p>{{ id() }}</p>
+@if (loading()) {
+  <p>Loading…</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (order(); as order) {
+  <h2>Order details</h2>
+
+  <dl class="summary">
+    <dt>Status</dt>
+    <dd><app-status-badge [status]="order.status" /></dd>
+    <dt>Customer</dt>
+    <dd>{{ order.customerId }}</dd>
+    <dt>Placed</dt>
+    <dd>{{ order.createdAt | date: 'medium' }}</dd>
+    <dt>Total</dt>
+    <dd>{{ order.totalAmount | currency: order.currency : order.currency + ' ' }}</dd>
+  </dl>
+
+  <h3>Items</h3>
+  <table class="items">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Unit price</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of order.items; track item.productId) {
+        <tr>
+          <td>{{ item.productId }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.unitPrice | currency: order.currency : order.currency + ' ' }}</td>
+          <td>
+            {{ item.unitPrice * item.quantity | currency: order.currency : order.currency + ' ' }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="actions">
+    @if (canCancel()) {
+      <button type="button" class="cancel" [disabled]="cancelling()" (click)="cancel()">
+        {{ cancelling() ? 'Cancelling…' : 'Cancel order' }}
+      </button>
+    }
+    <a class="back" routerLink="/orders">Back to my orders</a>
+    <a class="back" routerLink="/products">Back to products</a>
+  </div>
+
+  @if (cancelError(); as message) {
+    <p class="error">{{ message }}</p>
+  }
+}
