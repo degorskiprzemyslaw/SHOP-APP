@@ -1,22 +1,25 @@
 <h2>Products</h2>
 
 @if (loading()) {
-  <p>Loading...</p>
+  <p>Loading…</p>
 } @else if (error()) {
   <p class="error">{{ error() }}</p>
 } @else {
   <div class="product-grid">
     @for (product of products(); track product.id) {
-      <app-product-card [product]="product" (addToCart)="onAddToCart($event)"></app-product-card>
+      <app-product-card [product]="product" (addToCart)="onAddToCart($event)" />
     } @empty {
       <p>No products</p>
     }
   </div>
+
   @if (pageInfo(); as info) {
-    <div class="pagination">
-      <button type="button" [disabled]="!hasPrevious()" (click)="previousPage()">Previous</button>
-      <span>Page {{ info.number + 1 }} of {{ info.totalPages }}</span>
-      <button type="button" [disabled]="!hasNext()" (click)="nextPage()">Next</button>
-    </div>
+    <mat-paginator
+      [length]="info.totalElements"
+      [pageIndex]="info.number"
+      [pageSize]="info.size"
+      [pageSizeOptions]="[10, 20, 50]"
+      (page)="onPage($event)"
+    />
   }
 }
