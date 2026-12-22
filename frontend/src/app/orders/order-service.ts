@@ -10,4 +10,8 @@ export class OrderService {
   createOrder(request: CreateOrderRequest): Observable<OrderResponse> {
     return this.http.post<OrderResponse>('/api/orders', request);
   }
+
+  getOrder(id: string): Observable<OrderResponse> {
+    return this.http.get<OrderResponse>(`/api/orders/${id}`);
+  }
 }
