@@ -4,6 +4,7 @@
   gap: 24px;
   padding: 12px 24px;
   border-bottom: 1px solid #ddd;
+  position: relative;
 
   a {
     color: inherit;
@@ -29,4 +30,23 @@
   display: flex;
   gap: 16px;
   flex: 1;
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: 30%;
+  background: #3f51b5;
+  animation: slide 1s ease-in-out infinite;
+}
+
+@keyframes slide {
+  from {
+    left: -30%;
+  }
+  to {
+    left: 100%;
+  }
 }
