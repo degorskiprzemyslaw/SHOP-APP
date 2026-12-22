@@ -6,7 +6,11 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "generate:api": "npm run generate:api:inventory && npm run generate:api:orders && npm run generate:api:notifications",
+    "generate:api:inventory": "npx --yes openapi-typescript@7.13.0 http://localhost:8083/v3/api-docs -o src/app/api/inventory.ts --immutable --properties-required-by-default",
+    "generate:api:orders": "npx --yes openapi-typescript@7.13.0 http://localhost:8081/v3/api-docs -o src/app/api/orders.ts --immutable --properties-required-by-default",
+    "generate:api:notifications": "npx --yes openapi-typescript@7.13.0 http://localhost:8084/v3/api-docs -o src/app/api/notifications.ts --immutable --properties-required-by-default"
   },
   "private": true,
   "packageManager": "npm@12.2.3",

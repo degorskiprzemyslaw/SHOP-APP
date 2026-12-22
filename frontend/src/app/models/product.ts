@@ -1,8 +1,7 @@
-export interface ProductResponse {
-  readonly id: string;
-  readonly name: string;
-  readonly price: number;
-  readonly stock: number;
-  readonly createdAt: string;
-  readonly updatedAt: string;
-}
+import type { components } from '../api/inventory';
+
+type Schemas = components['schemas'];
+
+export type ProductResponse = Schemas['ProductResponse'];
+export type CreateProductRequest = Schemas['CreateProductRequest'];
+export type UpdateStockRequest = Schemas['UpdateStockRequest'];
