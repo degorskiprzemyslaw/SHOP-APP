@@ -40,11 +40,15 @@ public class OrderService {
     }
 
     /**
-     * Returns a page of orders. Items are not loaded, so the result must be mapped to a summary.
+     * Returns a page of orders, optionally only those of one customer.
+     * Items are not loaded, so the result must be mapped to a summary.
      */
     @Transactional(readOnly = true)
-    public Page<Order> getOrders(Pageable pageable) {
-        return orderRepository.findAll(pageable);
+    public Page<Order> getOrders(String customerId, Pageable pageable) {
+        if (customerId == null || customerId.isBlank()) {
+            return orderRepository.findAll(pageable);
+        }
+        return orderRepository.findByCustomerId(customerId, pageable);
     }
 
     @Transactional
