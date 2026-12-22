@@ -40,5 +40,16 @@
     </tbody>
   </table>
 
-  <a routerLink="/products">Back to products</a>
+  <div class="actions">
+    @if (canCancel()) {
+      <button type="button" class="cancel" [disabled]="cancelling()" (click)="cancel()">
+        {{ cancelling() ? 'Cancelling…' : 'Cancel order' }}
+      </button>
+    }
+    <a class="back" routerLink="/products">Back to products</a>
+  </div>
+
+  @if (cancelError(); as message) {
+    <p class="error">{{ message }}</p>
+  }
 }

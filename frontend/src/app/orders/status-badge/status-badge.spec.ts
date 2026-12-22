@@ -12,6 +12,7 @@ describe('StatusBadge', () => {
 
     fixture = TestBed.createComponent(StatusBadge);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('status', 'PENDING'); // ← nowa linijka
     await fixture.whenStable();
   });
 

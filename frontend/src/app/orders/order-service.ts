@@ -14,4 +14,8 @@ export class OrderService {
   getOrder(id: string): Observable<OrderResponse> {
     return this.http.get<OrderResponse>(`/api/orders/${id}`);
   }
+
+  cancelOrder(id: string): Observable<OrderResponse> {
+    return this.http.post<OrderResponse>(`/api/orders/${id}/cancel`, {});
+  }
 }
