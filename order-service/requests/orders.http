@@ -19,6 +19,9 @@ GET http://localhost:8081/api/orders/{{orderId}}
 ### List orders (summaries, newest first)
 GET http://localhost:8081/api/orders?page=0&size=10
 
+### List orders of one customer (newest first)
+GET http://localhost:8081/api/orders?customerId=customer-1&page=0&size=10
+
 ### Cancel the order
 POST http://localhost:8081/api/orders/{{orderId}}/cancel
 

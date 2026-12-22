@@ -12,31 +12,22 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import pl.przemekdegorski.shop.order.api.mapper.OrderMapperImpl;
-import pl.przemekdegorski.shop.order.domain.IllegalOrderStateException;
-import pl.przemekdegorski.shop.order.domain.Order;
-import pl.przemekdegorski.shop.order.domain.OrderLine;
-import pl.przemekdegorski.shop.order.domain.OrderNotFoundException;
-import pl.przemekdegorski.shop.order.domain.OrderStatus;
+import pl.przemekdegorski.shop.order.domain.*;
 import pl.przemekdegorski.shop.order.service.OrderService;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
-import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.*;
 import static org.hamcrest.Matchers.endsWith;
-import static org.hamcrest.Matchers.not;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyList;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(OrderController.class)
 @Import(OrderMapperImpl.class)
@@ -178,7 +169,7 @@ class OrderControllerTest {
     void shouldReturnPageOfSummariesWhenListingOrders() throws Exception {
         // given
         Order order = sampleOrder();
-        given(orderService.getOrders(any(Pageable.class)))
+        given(orderService.getOrders(isNull(), any(Pageable.class)))
                 .willReturn(new PageImpl<>(List.of(order), PageRequest.of(0, 20), 1));
 
         // when
@@ -189,6 +180,22 @@ class OrderControllerTest {
                 .andExpect(jsonPath("$.content.length()").value(1))
                 .andExpect(jsonPath("$.content[0].id").value(order.getId().toString()))
                 .andExpect(jsonPath("$.page.totalElements").value(1));
+    }
+
+    @Test
+    void shouldPassCustomerIdToServiceWhenListingOrdersOfCustomer() throws Exception {
+        // given
+        Order order = sampleOrder();
+        given(orderService.getOrders(eq("customer-1"), any(Pageable.class)))
+                .willReturn(new PageImpl<>(List.of(order), PageRequest.of(0, 20), 1));
+
+        // when
+        ResultActions result = mockMvc.perform(get("/api/orders").param("customerId", "customer-1"));
+
+        // then
+        result.andExpect(status().isOk())
+                .andExpect(jsonPath("$.content.length()").value(1))
+                .andExpect(jsonPath("$.content[0].id").value(order.getId().toString()));
     }
 
     @Test
