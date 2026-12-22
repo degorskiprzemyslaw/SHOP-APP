@@ -20,5 +20,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./notifications/notification-list/notification-list').then((m) => m.NotificationList),
   },
+  { path: 'admin', redirectTo: 'admin/products', pathMatch: 'full' },
+  {
+    path: 'admin/products',
+    loadComponent: () =>
+      import('./admin/admin-products/admin-products').then((m) => m.AdminProducts),
+  },
   { path: '**', component: NotFound },
 ];

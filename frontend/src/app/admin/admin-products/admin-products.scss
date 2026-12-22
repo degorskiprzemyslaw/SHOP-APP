@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  padding: 24px;
+}
+
+h3 {
+  margin: 24px 0 8px;
+}
+
+.products {
+  max-width: 720px;
+}
+
+.stock-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stock-input {
+  width: 80px;
+  padding: 6px 8px;
+  border: 1px solid var(--mat-sys-outline);
+  border-radius: 4px;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+}
+
+.error {
+  color: var(--mat-sys-error);
+}
