@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatTableModule } from '@angular/material/table';
@@ -10,6 +10,7 @@ import { OrderService } from '../order-service';
 import { StatusBadge } from '../status-badge/status-badge';
 import type { OrderSummaryResponse } from '../../models/order';
 import type { Page } from '../../models/page';
+import { PricePipe } from '../../shared/price-pipe';
 
 const PAGE_SIZE = 10;
 
@@ -18,7 +19,7 @@ const PAGE_SIZE = 10;
     ReactiveFormsModule,
     RouterLink,
     StatusBadge,
-    CurrencyPipe,
+    PricePipe,
     DatePipe,
     MatTableModule,
     MatPaginatorModule,

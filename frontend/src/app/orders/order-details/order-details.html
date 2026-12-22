@@ -13,7 +13,7 @@
     <dt>Placed</dt>
     <dd>{{ order.createdAt | date: 'medium' }}</dd>
     <dt>Total</dt>
-    <dd>{{ order.totalAmount | currency: order.currency : order.currency + ' ' }}</dd>
+    <dd>{{ order.totalAmount | price: order.currency }}</dd>
   </dl>
 
   <h3>Items</h3>
@@ -31,10 +31,8 @@
         <tr>
           <td>{{ item.productId }}</td>
           <td>{{ item.quantity }}</td>
-          <td>{{ item.unitPrice | currency: order.currency : order.currency + ' ' }}</td>
-          <td>
-            {{ item.unitPrice * item.quantity | currency: order.currency : order.currency + ' ' }}
-          </td>
+          <td>{{ item.unitPrice | price: order.currency }}</td>
+          <td>{{ item.unitPrice * item.quantity | price: order.currency }}</td>
         </tr>
       }
     </tbody>

@@ -1,11 +1,11 @@
 import { Component, input, output, computed } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
 import type { ProductResponse } from '../../models/product';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
+import { PricePipe } from '../../shared/price-pipe';
 
 @Component({
-  imports: [CurrencyPipe, MatCardModule, MatButtonModule],
+  imports: [PricePipe, MatCardModule, MatButtonModule],
   selector: 'app-product-card',
   styleUrl: './product-card.scss',
   templateUrl: './product-card.html',
