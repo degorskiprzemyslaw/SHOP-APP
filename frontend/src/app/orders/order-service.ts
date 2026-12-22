@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import type { Observable } from 'rxjs';
 import type { CreateOrderRequest, OrderResponse, OrderSummaryResponse } from '../models/order';
-import { PagedModel } from '../models/page';
+import type { PagedModel } from '../models/page';
 
 @Injectable({ providedIn: 'root' })
 export class OrderService {

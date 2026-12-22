@@ -23,6 +23,7 @@ export class OrderList implements OnInit {
 
   protected readonly customerControl = this.fb.control(this.customer.customerId() ?? '', [
     Validators.required,
+    Validators.maxLength(64),
   ]);
 
   protected readonly orders = signal<OrderSummaryResponse[]>([]);

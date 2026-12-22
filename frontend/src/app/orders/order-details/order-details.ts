@@ -65,7 +65,7 @@ export class OrderDetails implements OnInit {
         this.cancelError.set(
           err.status === 409
             ? 'This order can no longer be cancelled.'
-            : 'Could not cancel the the order.',
+            : 'Could not cancel the order.',
         );
         this.cancelling.set(false);
       },
