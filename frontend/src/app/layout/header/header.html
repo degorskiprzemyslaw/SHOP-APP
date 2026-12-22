@@ -6,4 +6,7 @@
     <a routerLink="/notifications" routerLinkActive="active">Notifications</a>
   </nav>
   <a routerLink="/cart" routerLinkActive="active">Cart ({{ cart.totalCount() }})</a>
+  @if (loading.isLoading()) {
+    <div class="progress"></div>
+  }
 </header>

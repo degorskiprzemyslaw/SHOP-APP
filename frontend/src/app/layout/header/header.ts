@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CartService } from '../../cart/cart-service';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { LoadingService } from '../../core/loading-service';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -10,4 +11,5 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class Header {
   protected readonly cart = inject(CartService);
+  protected readonly loading = inject(LoadingService);
 }
