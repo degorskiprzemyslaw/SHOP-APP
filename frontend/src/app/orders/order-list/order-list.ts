@@ -1,17 +1,34 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatButtonModule } from '@angular/material/button';
 import { CustomerService } from '../../customer/customer-service';
 import { OrderService } from '../order-service';
 import { StatusBadge } from '../status-badge/status-badge';
 import type { OrderSummaryResponse } from '../../models/order';
 import type { Page } from '../../models/page';
+import { PricePipe } from '../../shared/price-pipe';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 const PAGE_SIZE = 10;
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, StatusBadge, CurrencyPipe, DatePipe],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    StatusBadge,
+    PricePipe,
+    DatePipe,
+    MatTableModule,
+    MatPaginatorModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   selector: 'app-order-list',
   styleUrl: './order-list.scss',
   templateUrl: './order-list.html',
@@ -23,23 +40,15 @@ export class OrderList implements OnInit {
 
   protected readonly customerControl = this.fb.control(this.customer.customerId() ?? '', [
     Validators.required,
-    Validators.maxLength(64),
   ]);
+
+  protected readonly columns = ['placed', 'status', 'total', 'details'];
 
   protected readonly orders = signal<OrderSummaryResponse[]>([]);
   protected readonly loading = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly pageInfo = signal<Page | null>(null);
-
-  protected readonly hasPrevious = computed(() => {
-    const info = this.pageInfo();
-    return info !== null && info.number > 0;
-  });
-
-  protected readonly hasNext = computed(() => {
-    const info = this.pageInfo();
-    return info !== null && info.number < info.totalPages - 1;
-  });
+  protected readonly pageSize = signal(PAGE_SIZE);
 
   ngOnInit(): void {
     if (this.customer.customerId()) {
@@ -53,16 +62,9 @@ export class OrderList implements OnInit {
     this.load(0);
   }
 
-  protected previousPage(): void {
-    const info = this.pageInfo();
-    if (info === null || !this.hasPrevious()) return;
-    this.load(info.number - 1);
-  }
-
-  protected nextPage(): void {
-    const info = this.pageInfo();
-    if (info === null || !this.hasNext()) return;
-    this.load(info.number + 1);
+  protected onPage(event: PageEvent): void {
+    this.pageSize.set(event.pageSize);
+    this.load(event.pageIndex);
   }
 
   private load(page: number): void {
@@ -72,7 +74,7 @@ export class OrderList implements OnInit {
     this.loading.set(true);
     this.error.set(null);
 
-    this.orderService.getOrders(customerId, page, PAGE_SIZE).subscribe({
+    this.orderService.getOrders(customerId, page, this.pageSize()).subscribe({
       next: (result) => {
         this.orders.set(result.content);
         this.pageInfo.set(result.page);

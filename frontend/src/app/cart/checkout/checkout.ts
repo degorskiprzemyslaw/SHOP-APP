@@ -6,9 +6,19 @@ import { OrderService } from '../../orders/order-service';
 import type { CreateOrderRequest } from '../../models/order';
 import { HttpErrorResponse } from '@angular/common/http';
 import { CustomerService } from '../../customer/customer-service';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatCheckboxModule,
+    MatButtonModule,
+  ],
   selector: 'app-checkout',
   styleUrl: './checkout.scss',
   templateUrl: './checkout.html',

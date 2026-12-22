@@ -3,13 +3,14 @@ import { OrderService } from '../order-service';
 import type { OrderResponse } from '../../models/order';
 import { HttpErrorResponse } from '@angular/common/http';
 import { StatusBadge } from '../status-badge/status-badge';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { switchMap, takeWhile, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { PricePipe } from '../../shared/price-pipe';
 
 @Component({
-  imports: [StatusBadge, CurrencyPipe, DatePipe, RouterLink],
+  imports: [StatusBadge, PricePipe, DatePipe, RouterLink],
   selector: 'app-order-details',
   styleUrl: './order-details.scss',
   templateUrl: './order-details.html',

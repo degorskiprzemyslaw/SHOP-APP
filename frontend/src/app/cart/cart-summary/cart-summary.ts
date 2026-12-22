@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { CartService } from '../cart-service';
-import { CurrencyPipe } from '@angular/common';
 import { Checkout } from '../checkout/checkout';
+import { PricePipe } from '../../shared/price-pipe';
 
 @Component({
-  imports: [CurrencyPipe, Checkout],
+  imports: [PricePipe, Checkout],
   selector: 'app-cart-summary',
   styleUrl: './cart-summary.scss',
   templateUrl: './cart-summary.html',
