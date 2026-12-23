@@ -1,0 +1,27 @@
+<form class="checkout" [formGroup]="form" (ngSubmit)="submit()">
+  <h3>Checkout</h3>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Customer ID</mat-label>
+    <input matInput formControlName="customerId" placeholder="e.g. customer-1" />
+    @if (form.controls.customerId.hasError('required')) {
+      <mat-error>Customer ID is required.</mat-error>
+    }
+    @if (form.controls.customerId.hasError('maxlength')) {
+      <mat-error>Customer ID can have at most 64 characters.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-checkbox formControlName="acceptTerms">I accept the terms</mat-checkbox>
+  @if (form.controls.acceptTerms.touched && form.controls.acceptTerms.hasError('required')) {
+    <p class="field-error">You must accept the terms.</p>
+  }
+
+  @if (errorMessage(); as message) {
+    <p class="form-error">{{ message }}</p>
+  }
+
+  <button matButton="filled" type="submit" [disabled]="submitting()">
+    {{ submitting() ? 'Placing order…' : 'Place order' }}
+  </button>
+</form>

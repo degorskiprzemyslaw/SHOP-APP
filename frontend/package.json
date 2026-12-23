@@ -1,0 +1,38 @@
+{
+  "name": "frontend",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "generate:api": "npm run generate:api:inventory && npm run generate:api:orders && npm run generate:api:notifications",
+    "generate:api:inventory": "npx --yes openapi-typescript@7.13.0 http://localhost:8083/v3/api-docs -o src/app/api/inventory.ts --immutable --properties-required-by-default",
+    "generate:api:orders": "npx --yes openapi-typescript@7.13.0 http://localhost:8081/v3/api-docs -o src/app/api/orders.ts --immutable --properties-required-by-default",
+    "generate:api:notifications": "npx --yes openapi-typescript@7.13.0 http://localhost:8084/v3/api-docs -o src/app/api/notifications.ts --immutable --properties-required-by-default"
+  },
+  "private": true,
+  "packageManager": "npm@12.2.3",
+  "dependencies": {
+    "@angular/cdk": "^22.3.4",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/material": "^22.3.4",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.1",
+    "@angular/cli": "^22.3.1",
+    "@angular/compiler-cli": "^22.3.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}

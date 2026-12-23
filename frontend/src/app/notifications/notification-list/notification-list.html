@@ -1,0 +1,38 @@
+<h2>Notifications</h2>
+
+@if (!customer.customerId()) {
+  <p class="hint">
+    Choose a customer on the <a routerLink="/orders">My orders</a> page or place an order to see
+    notifications.
+  </p>
+} @else if (loading() && notifications().length === 0) {
+  <p>Loading…</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  <p class="customer">Customer: {{ customer.customerId() }}</p>
+
+  <mat-list class="notifications">
+    @for (notification of notifications(); track notification.id) {
+      <mat-list-item lines="2">
+        <span matListItemTitle>{{ notification.message }}</span>
+        <span matListItemLine>
+          {{ notification.createdAt | date: 'medium' }} ·
+          <a [routerLink]="['/orders', notification.orderId]">Order details</a>
+        </span>
+      </mat-list-item>
+    } @empty {
+      <p>No notifications yet.</p>
+    }
+  </mat-list>
+
+  @if (pageInfo(); as info) {
+    <mat-paginator
+      [length]="info.totalElements"
+      [pageIndex]="info.number"
+      [pageSize]="info.size"
+      [pageSizeOptions]="[10, 20, 50]"
+      (page)="onPage($event)"
+    />
+  }
+}

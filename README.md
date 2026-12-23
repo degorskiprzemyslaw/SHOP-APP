@@ -9,20 +9,24 @@ A customer places an order. The order is confirmed or rejected depending on the 
 (and returned when the order is cancelled), and the customer gets a notification. The services never call each
 other: they exchange events.
 
+An Angular frontend lets you browse the products, place an order and watch the saga change its status, and
+has a small admin page for products and stock.
+
 ## Contents
 
 1. [Architecture](#architecture)
 2. [Services and API](#services-and-api)
-3. [Events](#events)
-4. [Consistency patterns](#consistency-patterns)
-5. [Tech stack](#tech-stack)
-6. [Getting started](#getting-started)
-7. [Trying it out](#trying-it-out)
-8. [Tests](#tests)
-9. [Inspecting the system](#inspecting-the-system)
-10. [Project structure](#project-structure)
-11. [Key design decisions](#key-design-decisions)
-12. [Scope and known limitations](#scope-and-known-limitations)
+3. [Frontend](#frontend)
+4. [Events](#events)
+5. [Consistency patterns](#consistency-patterns)
+6. [Tech stack](#tech-stack)
+7. [Getting started](#getting-started)
+8. [Trying it out](#trying-it-out)
+9. [Tests](#tests)
+10. [Inspecting the system](#inspecting-the-system)
+11. [Project structure](#project-structure)
+12. [Key design decisions](#key-design-decisions)
+13. [Scope and known limitations](#scope-and-known-limitations)
 
 ## Architecture
 
@@ -307,6 +311,31 @@ Why MongoDB here: notifications are written once, read by one key, and have no r
 transactions. Today they have a fixed shape, so PostgreSQL would work too. Choosing a document database
 shows polyglot persistence and fits better when channels with different fields (e-mail, SMS, push) appear.
 
+## Frontend
+
+A single-page application in Angular (`frontend/`), with Angular Material for the UI.
+
+| Page | What it does |
+|---|---|
+| Products | Paged list of products with price and stock, adding to the cart |
+| Cart | Changing quantities and placing the order (checkout form with validation) |
+| Order details | Polls the order every second until the saga confirms or rejects it, cancelling |
+| Orders | Orders of a customer, paged |
+| Notifications | Notifications of a customer, with links to the orders |
+| Admin | Creating products and correcting the stock |
+
+How it is built:
+
+- Standalone components, signals for state, lazy-loaded routes, reactive forms
+- An HTTP interceptor shows a global loading bar, another one reports unreachable services and server errors
+- The TypeScript types of the requests and responses are generated from the OpenAPI descriptions of the
+  services (`npm run generate:api` with the services running), so a change in a DTO shows up as a compile error
+- Tests with Vitest: services with a mocked HTTP backend, components and the checkout flow
+
+During development, `npm start` (in `frontend/`) serves the app at http://localhost:4200 and forwards `/api`
+calls to the services (`proxy.conf.json`). In Docker Compose the production build is served by nginx at
+http://localhost:8080, which forwards `/api` calls to the services running on the host.
+
 ## Events
 
 All events are JSON with the same envelope:
@@ -364,11 +393,12 @@ There is no shared transaction between services, so consistency comes from sever
 - Bean Validation, Spring Boot Actuator
 - springdoc-openapi (OpenAPI description and Swagger UI for every service)
 - JUnit 5, Mockito, AssertJ, Testcontainers, Awaitility
-- Docker Compose for the local infrastructure
+- Docker Compose for the local infrastructure and the frontend
+- Angular 22, Angular Material, RxJS, Vitest, nginx (frontend)
 
 ## Getting started
 
-Prerequisites: JDK 21, Maven 3.9+, Docker.
+Prerequisites: JDK 21, Maven 3.9+, Docker. Node.js is needed only to work on the frontend outside Docker.
 
 ### 1. Start the infrastructure
 
@@ -377,7 +407,8 @@ docker compose up -d
 docker compose ps        # wait until Kafka and the databases are healthy
 ```
 
-This starts Kafka, Kafka UI, two PostgreSQL databases, MongoDB and Adminer (a web client for PostgreSQL).
+This starts Kafka, Kafka UI, two PostgreSQL databases, MongoDB, Adminer (a web client for PostgreSQL) and the
+frontend. The first start builds the frontend image, which takes a minute or two.
 
 ### 2. Build
 
@@ -401,10 +432,30 @@ mvn -pl notification-service spring-boot:run
 A service is ready when `http://localhost:<port>/actuator/health` returns `{"status":"UP"}`.
 The topics are created automatically at startup.
 
+### 4. Open the shop
+
+Open http://localhost:8080. The frontend needs the services from step 3; until they are up, its pages show
+that a service is not responding.
+
+After a change in the frontend, rebuild its image:
+
+```bash
+docker compose up -d --build frontend
+```
+
+To work on the frontend with live reload instead:
+
+```bash
+cd frontend
+npm ci
+npm start                # http://localhost:4200
+```
+
 ### Addresses
 
 | Component | Address |
 |---|---|
+| Frontend | http://localhost:8080 (Docker), http://localhost:4200 (`npm start`) |
 | order-service | http://localhost:8081 |
 | inventory-service | http://localhost:8083 |
 | notification-service | http://localhost:8084 |
@@ -500,6 +551,13 @@ The logs of the services started by the end-to-end test are in `e2e-tests/target
 fails, start there. A typical failure is a service that does not start (the error shows the last lines of
 its log) or a missing jar (run `mvn package` first).
 
+The frontend tests run with Vitest:
+
+```bash
+cd frontend
+npm test
+```
+
 ## Inspecting the system
 
 **Logs.** Every service writes to the console (the Run window in IntelliJ). Useful lines: `partitions assigned`
@@ -543,11 +601,12 @@ db.notifications.getIndexes()     // _id_, eventId_1 (unique), customer_created
 ```
 shop-platform
 ├── pom.xml                  parent POM (versions, shared dependencies)
-├── docker-compose.yml       local infrastructure
+├── docker-compose.yml       local infrastructure and the frontend
 ├── order-service            orders, start and end of the saga, outbox
 ├── inventory-service        products, reservations, outbox
 ├── notification-service     notification history in MongoDB
-└── e2e-tests                end-to-end test: the built services run as processes next to containers
+├── e2e-tests                end-to-end test: the built services run as processes next to containers
+└── frontend                 Angular application, served by nginx in Docker
 ```
 
 The services have the same layout of packages (here for order-service):
@@ -595,7 +654,8 @@ creates or changes entities, which have no setters.
 This project is a demonstration, so some things are deliberately simple or out of scope:
 
 - There is no authentication or authorization. `customerId` is plain text supplied by the client, so anyone
-  who knows a customer id can list that customer's orders and notifications.
+  who knows a customer id can list that customer's orders and notifications, and the admin page is open to
+  everyone.
 - The unit price of an order item is supplied by the client. order-service does not check it against the
   product price kept by inventory-service, so the example requests use an arbitrary price.
 - The reason of a rejection is published in `inventory.rejected` and logged by order-service, but it is not
@@ -615,4 +675,4 @@ This project is a demonstration, so some things are deliberately simple or out o
 Possible next steps: payments as a fourth service plugged into the same flow (a failed payment would reuse the
 compensating action that releases the reservation), passing the rejection reason to the order and the
 notification, a gateway with authentication (JWT), running the services in Docker Compose, metrics and
-tracing, and a frontend.
+tracing.

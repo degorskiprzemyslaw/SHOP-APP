@@ -1,0 +1,19 @@
+<mat-card appearance="outlined" class="card" [class.out-of-stock]="isOutOfStock()">
+  <mat-card-header>
+    <mat-card-title>{{ product().name }}</mat-card-title>
+    <mat-card-subtitle>In stock: {{ product().stock }}</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p class="price">{{ product().price | price }}</p>
+    @if (isOutOfStock()) {
+      <p class="out-of-stock-label">Out of stock</p>
+    }
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button matButton="filled" type="button" [disabled]="isOutOfStock()" (click)="onAddClick()">
+      Add to cart
+    </button>
+  </mat-card-actions>
+</mat-card>

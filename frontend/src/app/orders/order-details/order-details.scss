@@ -1,0 +1,67 @@
+:host {
+  display: block;
+  padding: 24px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+
+  dt {
+    color: #777;
+  }
+  dd {
+    margin: 0;
+  }
+}
+
+.items {
+  border-collapse: collapse;
+  margin: 8px 0 24px;
+
+  th,
+  td {
+    padding: 6px 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+  }
+}
+
+.error {
+  color: #c62828;
+}
+
+.cancel {
+  padding: 8px 16px;
+  border: 1px solid #c62828;
+  border-radius: 4px;
+  background: white;
+  color: #c62828;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+
+.back {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    border-color: #3f51b5;
+    color: #3f51b5;
+  }
+}

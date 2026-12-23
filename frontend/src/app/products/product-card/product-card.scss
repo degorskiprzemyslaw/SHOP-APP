@@ -1,0 +1,22 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+mat-card-actions {
+  margin-top: auto;
+}
+
+.price {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.out-of-stock {
+  opacity: 0.6;
+}
+
+.out-of-stock-label {
+  color: var(--mat-sys-error);
+}

@@ -1,0 +1,27 @@
+.checkout {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--mat-sys-error);
+}
+
+.form-error {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}

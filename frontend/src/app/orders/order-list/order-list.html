@@ -1,0 +1,61 @@
+<h2>My orders</h2>
+
+<form class="customer" (submit)="$event.preventDefault(); showOrders()">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Customer ID</mat-label>
+    <input matInput [formControl]="customerControl" placeholder="e.g. customer-1" />
+  </mat-form-field>
+  <button matButton="outlined" type="submit" [disabled]="customerControl.invalid">
+    Show orders
+  </button>
+</form>
+
+@if (!customer.customerId()) {
+  <p class="hint">Enter your customer ID or place an order to see your orders here.</p>
+} @else if (loading()) {
+  <p>Loading…</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  <table mat-table [dataSource]="orders()" class="orders">
+    <ng-container matColumnDef="placed">
+      <th mat-header-cell *matHeaderCellDef>Placed</th>
+      <td mat-cell *matCellDef="let order">{{ order.createdAt | date: 'medium' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let order"><app-status-badge [status]="order.status" /></td>
+    </ng-container>
+
+    <ng-container matColumnDef="total">
+      <th mat-header-cell *matHeaderCellDef>Total</th>
+      <td mat-cell *matCellDef="let order">
+        {{ order.totalAmount | price: order.currency }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="details">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let order">
+        <a matButton [routerLink]="['/orders', order.id]">Details</a>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" colspan="4">No orders yet.</td>
+    </tr>
+  </table>
+
+  @if (pageInfo(); as info) {
+    <mat-paginator
+      [length]="info.totalElements"
+      [pageIndex]="info.number"
+      [pageSize]="info.size"
+      [pageSizeOptions]="[10, 20, 50]"
+      (page)="onPage($event)"
+    />
+  }
+}

@@ -1,0 +1,20 @@
+<mat-toolbar class="header">
+  <a class="logo" routerLink="/products">Shop</a>
+
+  <nav class="nav">
+    <a matButton routerLink="/products" routerLinkActive="active">Products</a>
+    <a matButton routerLink="/orders" routerLinkActive="active">Orders</a>
+    <a matButton routerLink="/notifications" routerLinkActive="active">Notifications</a>
+    <a matButton routerLink="/admin" routerLinkActive="active">Admin</a>
+  </nav>
+
+  <a matIconButton routerLink="/cart" aria-label="Cart">
+    <mat-icon [matBadge]="cart.totalCount()" [matBadgeHidden]="cart.totalCount() === 0">
+      shopping_cart
+    </mat-icon>
+  </a>
+</mat-toolbar>
+
+@if (loading.isLoading()) {
+  <mat-progress-bar mode="indeterminate" />
+}

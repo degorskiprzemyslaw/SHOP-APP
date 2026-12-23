@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  padding: 24px;
+}
+
+.customer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.orders {
+  max-width: 720px;
+}
+
+.hint {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.error {
+  color: var(--mat-sys-error);
+}

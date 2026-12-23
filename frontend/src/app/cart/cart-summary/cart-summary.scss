@@ -1,0 +1,103 @@
+$border-color: #ddd;
+$accent: #3f51b5;
+$danger: #c62828;
+$muted: #777;
+
+:host {
+  display: block;
+  padding: 24px 24px 0;
+}
+
+.cart-summary {
+  max-width: 480px;
+  padding: 16px;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+
+  h2 {
+    margin: 0 0 12px;
+  }
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid $border-color;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+
+  .name {
+    flex: 1;
+  }
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  span {
+    min-width: 20px;
+    text-align: center;
+  }
+}
+
+button {
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.qty-btn {
+  border: 1px solid $border-color;
+  background: white;
+
+  &:hover {
+    border-color: $accent;
+    color: $accent;
+  }
+}
+
+.remove {
+  border: none;
+  background: none;
+  color: $danger;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.clear {
+  margin-top: 12px;
+  border: 1px solid $danger;
+  background: white;
+  color: $danger;
+
+  &:hover {
+    background: $danger;
+    color: white;
+  }
+}
+
+.empty {
+  margin: 0;
+  color: $muted;
+}
+
+.line-total {
+  min-width: 90px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  margin: 12px 0 0;
+  text-align: right;
+  font-size: 1.1rem;
+  font-weight: bold;
+}

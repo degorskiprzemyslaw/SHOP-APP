@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+
+.new-product {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
+
+  h3 {
+    margin: 0;
+  }
+
+  button {
+    align-self: flex-start;
+  }
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  mat-form-field {
+    flex: 1 1 200px;
+  }
+}
+
+.form-error {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
